@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AuraList - Smart Voice Command Shopping Assistant</title>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-microphone-lines"></i>
+        </div>
+        <div class="brand-info">
+          <h1>AuraList</h1>
+          <p>Voice-Activated Shopping Assistant</p>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <div class="lang-selector" id="lang-selector">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+          <button class="lang-btn" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="hi">हिंदी</button>
+        </div>
+        
+        <button class="theme-btn" id="theme-btn" title="Cycle Themes">
+          <i class="fa-solid fa-palette"></i>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Left Column: Voice Assistant Panel -->
+      <section class="card voice-section" id="voice-panel">
+        <div class="mic-wrapper">
+          <div class="pulse-ring"></div>
+          <button class="mic-btn" id="mic-trigger" aria-label="Start listening">
+            <i class="fa-solid fa-microphone" id="mic-icon"></i>
+          </button>
+        </div>
+        
+        <div class="waveform" id="audio-waveform">
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+        </div>
+
+        <div class="voice-status" id="voice-status">Tap the microphone to start</div>
+        <div class="voice-transcript" id="voice-transcript">"Try saying: Add milk"</div>
+        
+        <div class="voice-loading-state" id="voice-loader">
+          <span class="spinner"></span>
+          <span>Processing command...</span>
+        </div>
+
+        <div class="voice-hint" id="voice-hint">
+          Supports multiple languages. Just speak naturally!
+        </div>
+      </section>
+
+      <!-- Right Column: Cart Dashboard & Discovery Hub -->
+      <div class="dashboard-right">
+        
+        <!-- Shopping List Card -->
+        <section class="card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i class="fa-solid fa-basket-shopping"></i> My Shopping List
+            </h2>
+            <button class="clear-btn" id="clear-list-btn" title="Clear list">
+              <i class="fa-solid fa-trash-can"></i> Clear All
+            </button>
+          </div>
+
+          <!-- Smart Substitute Swap Banner -->
+          <div class="substitute-alert" id="substitute-box">
+            <div class="sub-header">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Healthy Alternative Suggestion
+            </div>
+            <div class="sub-body">
+              <div>
+                Swap <span id="sub-original-name">milk</span> with <strong id="sub-suggested-name">Almond Milk</strong> (<span id="sub-reason">plant-based alternative</span>)?
+              </div>
+              <button class="sub-add-btn" id="sub-accept-btn">Swap Item</button>
+            </div>
+          </div>
+
+          <!-- Shopping List Items Container -->
+          <div id="shopping-list-container">
+            <!-- Empty State (default) -->
+            <div class="empty-state" id="empty-state">
+              <div class="empty-icon"><i class="fa-solid fa-cart-flatbed-suitcases"></i></div>
+              <h3>Your list is empty</h3>
+              <p>Say something like "Add milk" or "I want apples" to start filling your cart.</p>
+            </div>
+            
+            <!-- Grouped category sections dynamically loaded -->
+            <div id="active-list" style="display: none;"></div>
+          </div>
+        </section>
+
+        <!-- Discovery Panel: Tabbed Recommendations & Searches -->
+        <section class="card" id="discovery-hub">
+          <div class="tabs-nav" id="discovery-tabs">
+            <button class="tab-btn active" data-tab="seasonal" id="tab-seasonal">
+              <i class="fa-solid fa-cloud-sun"></i> In Season
+            </button>
+            <button class="tab-btn" data-tab="history" id="tab-history" style="display: none;">
+              <i class="fa-solid fa-clock-rotate-left"></i> Running Low
+            </button>
+            <button class="tab-btn" data-tab="search" id="tab-search" style="display: none;">
+              <i class="fa-solid fa-magnifying-glass"></i> Search Results
+            </button>
+          </div>
+
+          <div class="tab-content">
+            <!-- Tab Pane: Seasonal Items -->
+            <div class="tab-pane active" id="pane-seasonal">
+              <div class="suggestion-list" id="seasonal-suggestions-list">
+                <!-- Seasonal Recommendations dynamically rendered -->
+              </div>
+            </div>
+
+            <!-- Tab Pane: Purchase History Recommendations -->
+            <div class="tab-pane" id="pane-history">
+              <div class="suggestion-list" id="history-suggestions-list">
+                <!-- Frequently Bought items dynamically rendered -->
+              </div>
+            </div>
+
+            <!-- Tab Pane: Voice Search Results -->
+            <div class="tab-pane" id="pane-search">
+              <div class="suggestion-list" id="search-results-list">
+                <!-- Verbal Search matches dynamically rendered -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Toast Feedback System -->
+    <div id="toast-container"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
