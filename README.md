@@ -1,3 +1,5 @@
+Deploy link- https://auralist-voice-shopping-assistant.onrender.com
+
 # AuraList - Smart Voice Command Shopping Assistant
 
 AuraList is a responsive, voice-activated shopping list manager and smart product assistant built with **HTML5**, **Vanilla CSS (Frosted Glassmorphic layout)**, and **modular JavaScript**. It leverages the browser's native **Web Speech API** for high-quality, multilingual speech-to-text recognition with zero API keys or external server dependencies.
